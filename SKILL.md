@@ -3,7 +3,7 @@ name: client-handoff
 description: "Complete workflow for transferring web projects from developer/builder to client. Covers all platforms — hosting, repos, DNS, email, payments, analytics, and more."
 user-invocable: true
 argument-hint: "[project-name or URL]"
-allowed-tools: Read, Glob, Grep, Write, Edit, Bash, AskUserQuestion
+allowed-tools: Read, Glob, Grep, Write, Edit, Bash, AskUserQuestion, mcp__Claude_in_Chrome__navigate, mcp__Claude_in_Chrome__read_page, mcp__Claude_in_Chrome__computer, mcp__Claude_in_Chrome__get_page_text, mcp__plugin_playwright_playwright__browser_navigate, mcp__plugin_playwright_playwright__browser_snapshot, mcp__plugin_playwright_playwright__browser_take_screenshot
 ---
 
 # Client Project Handoff
@@ -129,6 +129,111 @@ allowed-tools: Read, Glob, Grep, Write, Edit, Bash, AskUserQuestion
 
 ---
 
+### Phase 1.5: Platform Reconnaissance — סיור מקדים באתרים
+
+**שלב זה הוא חובה לפני כל הדרכה!**
+
+> "לפני שאני מדריך אותך — אני הולך לעשות סיור באתרים הרלוונטיים כדי לראות בדיוק איך הם נראים עכשיו. ככה אני אוכל להגיד לך את השמות המדויקים של הכפתורים, הלשוניות והתפריטים — בלי ניחושים."
+
+#### מהלך הסיור:
+
+**לכל פלטפורמה שזוהתה ב-Phase 1, בצע את הצעדים הבאים:**
+
+1. **נווט לאתר הפלטפורמה** — השתמש בכלי הדפדפן (Chrome/Playwright) כדי לפתוח את דף הניהול (dashboard) של הפלטפורמה
+2. **קרא את ממשק המשתמש** — סרוק את הדף ומפה:
+   - שמות הלשוניות בתפריט העליון (ניווט ראשי)
+   - שמות הלשוניות בסרגל הצדדי (אם יש)
+   - שמות הכפתורים הרלוונטיים להעברה (Transfer, Settings, Members, Danger Zone וכו')
+   - המיקום המדויק של כל כפתור (באיזה תפריט, תחת איזו כותרת)
+   - הנוסח המדויק של כל כפתור/קישור (כולל שפה — אנגלית/עברית)
+3. **נווט לדפי ההגדרות** — כנס ל-Settings/הגדרות של הפרויקט הספציפי ומפה:
+   - איפה נמצאת אפשרות ההעברה (Transfer ownership / Transfer project)
+   - איפה ניהול חברי הצוות (Team / Members / Collaborators)
+   - איפה ניהול הדומיין (Domains)
+   - איפה ניהול משתני הסביבה (Environment Variables)
+4. **צלם מסך או תעד** — שמור את המידע כדי להשתמש בו בהדרכה
+
+#### פלטפורמות לסיור — לפי מה שזוהה:
+
+**GitHub (אם רלוונטי):**
+- נווט לדף הפרויקט (repository)
+- מפה: לשוניות ראשיות (Code, Issues, Pull requests, Actions, Settings...)
+- כנס ל-Settings → מפה את הסעיפים בסרגל הצד
+- מצא את האזור של Transfer ownership — באיזה סעיף? מה כתוב על הכפתור?
+- כנס ל-Collaborators — איך מוסיפים/מסירים משתמש?
+
+**Vercel (אם רלוונטי):**
+- נווט לדף הפרויקט בדשבורד
+- מפה: לשוניות ראשיות (Deployments, Analytics, Speed Insights, Logs, Settings...)
+- כנס ל-Settings → מפה את הסעיפים
+- מצא: Transfer Project, Team Members, Domains, Environment Variables
+- בדוק: מה השמות המדויקים? תחת איזו קטגוריה?
+
+**Supabase (אם רלוונטי):**
+- נווט לדשבורד הפרויקט
+- מפה: סרגל צד (Table Editor, SQL Editor, Authentication, Storage, Settings...)
+- כנס ל-Settings → מצא: Transfer project, Organization members
+- מפה: איפה ה-API Keys, Database connection string
+
+**Netlify (אם רלוונטי):**
+- נווט לדשבורד הפרויקט
+- מפה: לשוניות (Deploys, Integrations, Functions, Forms, Site configuration...)
+- מצא: Transfer site, Team members
+
+**Cloudflare (אם רלוונטי):**
+- נווט לדשבורד
+- מפה: תפריט (Websites, DNS, SSL, Pages, Workers...)
+- מצא: Transfer domain, Member management
+
+**כל פלטפורמה אחרת שזוהתה** — בצע סיור דומה ומפה את הממשק.
+
+#### שמירת תוצאות הסיור:
+
+לאחר הסיור, שמור את המידע בפורמט הבא (פנימי — לא מוצג למשתמש):
+
+```
+PLATFORM_MAP:
+- platform: [שם]
+  dashboard_url: [כתובת]
+  navigation:
+    top_tabs: [רשימת לשוניות עליונות]
+    sidebar: [רשימת פריטים בסרגל צד]
+  transfer:
+    location: "[נתיב: Settings → General → Transfer]"
+    button_text: "[הנוסח המדויק]"
+    button_color: "[צבע]"
+  members:
+    location: "[נתיב]"
+    add_button: "[נוסח]"
+    remove_button: "[נוסח]"
+  domains:
+    location: "[נתיב]"
+  env_vars:
+    location: "[נתיב]"
+```
+
+#### שימוש בתוצאות הסיור:
+
+**מרגע זה ואילך, כל ההדרכה חייבת להשתמש בשמות המדויקים שנמצאו בסיור!**
+
+במקום:
+> ❌ "לחץ על Settings ומצא את Transfer ownership"
+
+כתוב (לדוגמה, אם זה מה שנמצא בסיור):
+> ✅ "לחץ על הלשונית **⚙️ Settings** בשורה העליונה (הלשונית האחרונה מימין) → בסרגל הצד השמאלי לחץ על **General** → גלול למטה עד שתראה אזור אדום שכתוב עליו **Danger Zone** → שם תמצא כפתור אדום שכתוב עליו **Transfer ownership**"
+
+**עקרונות:**
+- השתמש תמיד בשמות הלשוניות כפי שהם מופיעים בפועל באתר
+- ציין את הצבע, הסמל (אייקון) והמיקום של כל כפתור
+- אם כפתור נמצא תחת תפריט משנה — ציין את הנתיב המלא
+- אם ממשק הפלטפורמה השתנה מאז הסיור — עדכן את המפה
+
+#### אם אין גישה לדפדפן:
+
+> "לא הצלחתי לעשות סיור באתר כרגע. אני אדריך אותך לפי המידע שיש לי, אבל **אם שם של כפתור או לשונית לא מתאים למה שאתה רואה — תגיד לי ואני אתאים את ההדרכה**."
+
+---
+
 ### Phase 2: Pre-Handoff Cleanup — ניקוי לפני ההעברה
 
 הסבר למשתמש בשפה פשוטה:
@@ -195,40 +300,25 @@ allowed-tools: Read, Glob, Grep, Write, Edit, Bash, AskUserQuestion
 אם יש קוד ב-GitHub, הסבר:
 > "GitHub הוא כמו תיק שמחזיק את כל הקוד של האתר. צריך להעביר אותו לשם הלקוח."
 
-הדרכה צעד אחד בכל פעם:
+**⚠️ חשוב: השתמש בשמות הכפתורים והלשוניות המדויקים שנמצאו בסיור המקדים (Phase 1.5)!**
+**אל תשתמש בשמות גנריים — אם בסיור ראית שהכפתור נקרא "Transfer" ולא "Transfer ownership", כתוב את מה שראית.**
 
-🔵 **צעד 1:** "כנס ל-github.com עם החשבון שלך"
-✅ תראה: רשימת הפרויקטים שלך
-❓ הצלחת?
-
-🔵 **צעד 2:** "לחץ על שם הפרויקט שאתה רוצה להעביר"
-✅ תראה: דף הפרויקט עם קבצי הקוד
-❓ הצלחת?
-
-🔵 **צעד 3:** "לחץ על הכפתור Settings (הגדרות) — הוא נמצא בשורה העליונה"
-✅ תראה: דף הגדרות הפרויקט
-❓ הצלחת?
-
-🔵 **צעד 4:** "גלול לגמרי למטה עד שתמצא כפתור אדום שכתוב עליו Transfer ownership"
-✅ תראה: כפתור אדום עם האזהרה
-❓ הצלחת?
-
-🔵 **צעד 5:** "לחץ על הכפתור האדום ורשום את האימייל של הלקוח"
-✅ תראה: הלקוח יקבל הזמנה למייל שלו
-❓ הצלחת?
+הדרכה צעד אחד בכל פעם (דוגמה — התאם לפי ממצאי הסיור):
 
 #### 3.2 העברת שירות האירוח
-הסבר בהתאם לפלטפורמה שזוהתה במיפוי. עבור כל פלטפורמה תן הוראות ויזואליות ספציפיות צעד אחד בכל פעם.
+
+**⚠️ השתמש בנתוני הסיור המקדים (Phase 1.5) — שמות הלשוניות, הכפתורים והנתיבים המדויקים!**
+
+הסבר בהתאם לפלטפורמה שזוהתה במיפוי. עבור כל פלטפורמה תן הוראות ויזואליות ספציפיות צעד אחד בכל פעם, עם **שמות מדויקים מהסיור**.
 
 **עיקרון:**
 > "שירות האירוח הוא המקום שגורם לאתר להיות זמין באינטרנט. נוודא שהלקוח הוא הבעלים — ולא אתה."
 
-1. "תוודא שהלקוח פתח חשבון בשירות האירוח — אם לא, תבקש ממנו לפתוח עכשיו"
-2. "כנס לחשבון שלך בשירות האירוח"
-3. "מצא את הפרויקט ולחץ על Settings"
-4. "חפש אפשרות שנקראת Transfer / Move to team / Change owner"
-5. "הכנס את האימייל של הלקוח ולחץ אישור"
-6. "בדוק שהאתר עדיין עולה אחרי ההעברה"
+**כל צעד חייב לכלול:**
+- הנתיב המלא (למשל: "Settings → General → Danger Zone → Transfer project")
+- שם הכפתור כפי שהוא מופיע **בפועל** באתר (לא תרגום או ניחוש)
+- צבע הכפתור, מיקומו בדף (למעלה/למטה/בסרגל הצד)
+- מה כתוב על ה-popup שייפתח אחרי הלחיצה
 
 #### 3.3 העברת בסיס הנתונים
 הסבר:
